@@ -10,7 +10,7 @@
 
 ### התקנה מקומית
 
-1. מעתיקים את `custom_components/cibus_pluxee` לתיקיית `custom_components` ב־Home Assistant, או מחלצים לשם את חבילת ההתקנה.
+1. מעתיקים את `custom_components/cibus_pluxee` לתיקיית `custom_components` ב־Home Assistant. אם משתמשים בקובץ ה־ZIP מה־Release, מחלצים אותו לתיקיית התצורה של Home Assistant, כך שהתיקייה `custom_components/cibus_pluxee` תופיע בתוכה.
 2. מפעילים מחדש את Home Assistant. נדרשת גרסה 2026.2 ומעלה.
 3. מוסיפים **Cibus Pluxee** דרך הגדרות → מכשירים ושירותים.
 4. בוחרים **ייבוא קובץ התחברות** ומעלים את הקובץ שנוצר בתהליך הבא.

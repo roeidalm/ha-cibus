@@ -1,75 +1,75 @@
-# Cibus Pluxee ל־Home Assistant
+# Cibus Pluxee for Home Assistant
 
-אינטגרציה אישית להפקת קוד תשלום זמני לעצמך ולחבר המקושר לחשבון בסיבוס. כוללת כפתור לקוד אישי, כפתור לקוד לחבר, בורר חברים, כפתור רענון ושני חיישני תוקף. אין צורך באפליקציה או באמולטור בשימוש השוטף.
+Generate a temporary Cibus payment code for yourself or for a linked friend authorized for mobile payments. The integration provides two code buttons, a friend selector, a refresh button, and sensors that show whether each code is still available.
 
-שם המשתמש והסיסמה נשמרים ב־1Password. האינטגרציה שומרת סשן התחברות. הבדיקות האוטומטיות משתמשות בחשבונות ובקודים מדומים.
+This community integration uses the Cibus service. It requires your own Cibus account and an authenticated session. Routine use runs entirely in Home Assistant.
 
-זהו רכיב קהילתי, שאינו מטעם Pluxee. הפרוטוקול נבדק מול גרסת Android ‏5.13 ומול השירות החי; בינארי iOS לא נותח. שינוי בשירות עשוי לדרוש עדכון רכיב.
+## Installation
 
-## התקנה
+Requires Home Assistant 2026.2 or later.
 
-### התקנה מקומית
+### Marketplace or HACS
 
-1. מעתיקים את `custom_components/cibus_pluxee` לתיקיית `custom_components` ב־Home Assistant. אם משתמשים בקובץ ה־ZIP מה־Release, מחלצים אותו לתיקיית התצורה של Home Assistant, כך שהתיקייה `custom_components/cibus_pluxee` תופיע בתוכה.
-2. מפעילים מחדש את Home Assistant. נדרשת גרסה 2026.2 ומעלה.
-3. מוסיפים **Cibus Pluxee** דרך הגדרות → מכשירים ושירותים.
-4. בוחרים **ייבוא קובץ התחברות** ומעלים את הקובץ שנוצר בתהליך הבא.
+1. Open the [integration in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=roeidalm&repository=ha-cibus&category=integration). To add it manually, use **Marketplace → Add from link**. In HACS, use **Custom repositories** and select **Integration**.
+2. Install **Cibus Pluxee** and restart Home Assistant if prompted.
+3. Under **Settings → Devices & services → Add integration**, search for **Cibus Pluxee**. Choose **Import a session file** and follow the session setup below.
 
-### HACS
+### Manual installation
 
-נדרשת גרסת Home Assistant ‏2026.2 ומעלה.
+1. Copy the `custom_components/cibus_pluxee` directory into your Home Assistant `custom_components` directory. If you downloaded the ZIP from [GitHub Releases](https://github.com/roeidalm/ha-cibus/releases), extract it into the Home Assistant configuration directory. The resulting path should be `custom_components/cibus_pluxee`.
+2. Restart Home Assistant.
+3. Under **Settings → Devices & services → Add integration**, search for **Cibus Pluxee**. Choose **Import a session file** and follow the session setup below.
 
-1. פותחים את [מסך הרכיב ב־Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=roeidalm&repository=ha-cibus&category=integration). אפשר גם להוסיף את כתובת המאגר ידנית ב־**Marketplace → Add from link**, או ב־**HACS → Custom repositories → Integration** בגרסאות ישנות יותר.
-2. מתקינים את **Cibus Pluxee** ומפעילים מחדש את Home Assistant אם מופיעה בקשת הפעלה מחדש.
-3. מוסיפים את האינטגרציה דרך **Devices & services** ומייבאים סשן מהחשבון שלכם לפי ההוראות בהמשך.
+## Session setup with 1Password
 
-## התחברות בעזרת 1Password
-
-במחשב שבו מותקנים 1Password, ה־CLI שלו (`op`) ו־Google Chrome:
+On a computer with 1Password, its CLI (`op`), and Google Chrome installed, run these commands from the repository directory. Replace the example item name with the name of your own Cibus login item.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright
-.venv/bin/python scripts/login_1password.py --item 'שם הפריט בסיבוס' --otp
+.venv/bin/python scripts/login_1password.py --item 'Cibus login item name' --otp
 ```
 
-כלי ההתחברות קורא את פרטי הפריט לזיכרון, פותח את האתר הרשמי ומפעיל את זרימת ההתחברות הרגילה שלו, כולל reCAPTCHA ואימות נוסף כאשר נדרש. במצב `--otp` הוא מבקש את קוד ההתחברות שקיבלת. אם שם חברה נדרש בכניסה עם סיסמה, ניתן להוסיף בפריט שדה בשם `company`. לכניסה עם סיסמה משמיטים את `--otp`.
+The helper opens the official Cibus website and uses its regular login flow, including any reCAPTCHA or second verification step the site requests. With `--otp`, enter the one-time login code when prompted. For password login, omit `--otp`. If Cibus also requires a company name, set the `company` field in your 1Password item.
 
-כלי ההתחברות אינו עוקף אימות ואינו שומר סיסמה, תיעוד דפדפן או תגובות רשת. הוא יוצר קובץ חדש `.private/cibus-session.json` בהרשאות `0600`, ואינו מחליף קובץ קיים. לייצוא מחודש בוחרים שם חדש באמצעות `--output .private/cibus-session-new.json`.
+The helper reads credentials into memory and writes only the authenticated session to `.private/cibus-session.json` with file permissions `0600`. For a new export, pass a different path with `--output`.
 
-מעלים את קובץ הסשן במסך ההגדרה. Home Assistant בודק את זהות החשבון בקריאה בלבד לפני השמירה, ומוחק את קובץ ההעלאה הזמני לאחר קריאתו. אין להוסיף שם משתמש או סיסמה ל־YAML. סשן הוא מידע רגיש; גם גיבוי Home Assistant עשוי לכלול אותו. אחרי הייבוא אפשר למחוק את קובץ הייצוא מהמחשב.
+Upload the file in the Home Assistant setup flow. The integration verifies the account before saving the session and removes the temporary upload. Keep the exported file and Home Assistant backups private. You can remove the local export once the import completes.
 
-אם סיבוס מבטלת את הסשן, הרכיב יבקש התחברות מחדש לאותו חשבון. משך החיים של סשן אינו מובטח, ואין חידוש סיסמה או עקיפת אימות אוטומטיים.
+If Cibus rejects the session later, Home Assistant prompts you to import a new session for the same account.
 
-## שימוש
+## Usage
 
-- **הפקת קוד אישי** — מקבלת את קוד התשלום שלך.
-- **חבר לקוד תשלום** — בורר המציג את כל מי שמורשה לקוד תשלום בנייד. הרשימה נקראת בעת טעינת הרכיב, בכל שינוי בחירה ובכל חמש דקות. **רענון רשימת חברים** טוען אותה מייד. חבר חדש יופיע ללא התקנה או הפעלה מחדש.
-- **הפקת קוד לחבר** — מקבלת קוד עבור החבר שנבחר. שינוי החבר מוחק מהתצוגה את הקוד הקודם. לפני בקשת קוד נבדקת שוב הרשאת החבר מול סיבוס.
-- שני החיישנים מציגים `valid`,‏ `expired` או `not_generated`. הקוד נמצא במאפיין `code`, ומועד הפקיעה ב־`expires_at`. מאפיין `recipient_name` מציין את החבר שאליו שייך הקוד.
+- **Generate my code** requests your personal payment code.
+- **Payment code friend** lists friends that Cibus authorizes for mobile payments. The integration refreshes the list on startup, on selection, and every five minutes. **Refresh friends** refreshes it immediately.
+- **Generate friend code** requests a payment code for the selected friend. The integration checks the friend's authorization with Cibus before making the request. Changing the selected friend removes the previous friend's code from view.
 
-קוד מופיע עד חמש דקות מהפקתו, או עד הפקיעה שקבעה סיבוס אם היא מוקדמת יותר. `visible_until` הוא סוף ההצגה, ו־`expires_at` הוא מועד הפקיעה בסיבוס. לחיצה נוספת בזמן שקוד מוצג מחזירה אותו מיד ושומרת על מועד ההסתרה המקורי. הקודים אינם משוחזרים אחרי הפעלה מחדש. מאפיין `code` מוחרג מהיסטוריית Recorder. פעולות או תוספים שקוראים את הקוד עשויים לשמור אותו בנפרד.
+Each code sensor reports `valid`, `expired` or `not_generated`. The `code` attribute contains the active code, and `recipient_name` identifies the selected friend on the friend sensor.
 
-הפקת קוד אינה מימוש שלו. הרכיב אינו מכיל פעולות קנייה, הזמנה או תשלום לבית עסק.
+A code is visible for up to five minutes, or until Cibus expires it, whichever comes first. `visible_until` is the display deadline, while `expires_at` is the expiry returned by Cibus. Pressing the same button again while a code is visible returns the current code and keeps its original display deadline.
 
-### תצוגה בלוח הבקרה
+Home Assistant clears the displayed codes on restart and excludes the `code` attribute from Recorder history. Automations or add-ons that read a code can retain it separately. The integration generates codes for use in the Cibus payment flow.
 
-מסך המשנה [cibus-view.yaml](dashboard/cibus-view.yaml) משתמש ב[כרטיס סיבוס קומפקטי](dashboard/cibus-compact-card.js) שמציג קוד אחד או שניים לפי ההפקות הפעילות. מעתיקים את קובץ ה־JavaScript לתיקיית `www` ומוסיפים אותו כמשאב JavaScript Module בדאשבורד. מוסיפים את המסך לרשימת `views`, מעדכנים את `back_path` ומקשרים אליו מכפתור עם פעולת `navigate`. אם שמות הישויות שונים אצלך, מגדירים תחת `entities` בכרטיס את `personalButton`,‏ `friendButton`,‏ `personalCode`,‏ `friendCode`,‏ `friendSelect` ו־`refreshButton` לפי הצורך.
+### Dashboard
 
-מוסיפים את הכפתורים ואת בורר החברים לכרטיס Entities. להצגת קוד גדול מוסיפים כרטיס Markdown, תוך התאמת שם הישות בפועל:
+The [example view](dashboard/cibus-view.yaml) uses a [compact card](dashboard/cibus-compact-card.js) with Hebrew labels and space for one or two active codes.
+
+1. Copy the JavaScript file into the Home Assistant `www` directory and register it as a **JavaScript module** under dashboard resources.
+2. Add the example view to your dashboard's `views` list. Set `back_path` and link to the view from a button using `navigate`.
+3. If your entity IDs differ, override `personalButton`, `friendButton`, `personalCode`, `friendCode`, `friendSelect` and `refreshButton` under the card's `entities` setting.
+
+You can also show the buttons and friend selector in a standard Entities card. To display a code in a Markdown card, replace the entity ID below with the actual ID from your installation.
 
 ```yaml
 type: markdown
 content: >-
   {% set code = state_attr('sensor.cibus_pluxee_my_payment_code', 'code') %}
-  {{ '# ' ~ code if code else 'לחצו על הפקת קוד אישי' }}
+  {{ '# ' ~ code if code else 'Press Generate my code' }}
 ```
 
-שמות הישויות תלויים בשפת הממשק ובשמות שבחרת. אפשר למצוא אותם במסך הישויות של האינטגרציה.
+### Automations
 
-### אוטומציות
-
-הפעולה `cibus_pluxee.generate_code` מחזירה `code` ו־`expires_at` כתשובה. היא משתמשת בחבר שנבחר בבורר, ומאפשרת `recipient: self` או `recipient: friend`:
+`cibus_pluxee.generate_code` returns `code` and `expires_at`. Set `recipient` to `self` for a personal code or `friend` to use the current friend selection.
 
 ```yaml
 action: cibus_pluxee.generate_code
@@ -79,9 +79,9 @@ data:
 response_variable: cibus_code
 ```
 
-`force_new: true` שולח בקשה לסיבוס גם אם מוצג קוד פעיל. הפעולה `cibus_pluxee.dismiss_code` מקבלת `config_entry_id` ו־`recipient` ומסתירה מיד את הקוד בתצוגה המקומית.
+Set `force_new: true` to request a new code from Cibus while one is still visible. Use `cibus_pluxee.dismiss_code` with the same `config_entry_id` and `recipient` fields to hide a displayed code immediately.
 
-## פיתוח ובדיקות
+## Development
 
 ```sh
 python3 -m venv .venv
@@ -91,6 +91,6 @@ python3 -m venv .venv
 .venv/bin/python scripts/build_release.py
 ```
 
-הבדיקות מכסות את חוזה ה־API, כיוון השיתוף המורשה לחבר, פקיעת קודים, בחירה מרשימה משתנה, שינוי חבר בזמן בקשה, כשלי רשת, אי־שליחה חוזרת, הסתרת קודים מהיסטוריית החיישן ואימות סשן בעת הגדרה. הבדיקות אינן משתמשות בפרטי חשבון אמיתיים.
+The tests use synthetic account and payment-code data. They cover the API contract, permitted friend selection, code expiry, request failures, session validation, and exclusion of code values from Recorder history.
 
-רישיון [MIT](LICENSE). לדיווח מאובטח, ראו [מדיניות האבטחה](SECURITY.md).
+See the [security and privacy policy](SECURITY.md) and the [MIT license](LICENSE).

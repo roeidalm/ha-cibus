@@ -1,0 +1,32 @@
+generate_code:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: cibus_pluxee
+    recipient:
+      default: self
+      selector:
+        select:
+          options:
+            - self
+            - friend
+    force_new:
+      default: false
+      selector:
+        boolean:
+dismiss_code:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: cibus_pluxee
+    recipient:
+      default: self
+      selector:
+        select:
+          options:
+            - self
+            - friend

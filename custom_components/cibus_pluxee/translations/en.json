@@ -1,0 +1,110 @@
+{
+  "title": "Cibus Pluxee",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cibus Pluxee",
+        "description": "Log in with the local 1Password helper, then import the session file.",
+        "menu_options": {
+          "import_file": "Import a session file",
+          "import_session": "Paste a session export"
+        }
+      },
+      "import_file": {
+        "title": "Import Cibus session",
+        "description": "Upload the JSON created by scripts/login_1password.py. Your password stays in 1Password.",
+        "data": {
+          "session_file": "Session file"
+        }
+      },
+      "import_session": {
+        "title": "Paste Cibus session",
+        "description": "Paste the complete JSON from the login helper.",
+        "data": {
+          "session_json": "Session export"
+        }
+      }
+    },
+    "error": {
+      "invalid_session": "Invalid session export. Use the JSON from the login helper.",
+      "invalid_auth": "Session rejected. Log in again with the helper.",
+      "cannot_connect": "Cannot connect to Cibus. Try again later.",
+      "request_failed": "Cibus rejected the request."
+    },
+    "abort": {
+      "already_configured": "This Cibus account is already configured.",
+      "reauth_successful": "Cibus session updated.",
+      "wrong_account": "Log in with the same account as this integration."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Code for a linked friend",
+        "description": "Choose a friend authorized for mobile payment in Cibus. You can also change this with the dashboard dropdown.",
+        "data": {
+          "friend_id": "Friend"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot load friends from Cibus.",
+      "friend_not_authorized": "This friend is not authorized for mobile payment."
+    },
+    "abort": {
+      "invalid_auth": "Session expired. Reauthenticate the integration first."
+    }
+  },
+  "entity": {
+    "button": {
+      "self_generate": {
+        "name": "Generate my code"
+      },
+      "friend_generate": {
+        "name": "Generate friend code"
+      },
+      "friends_refresh": {
+        "name": "Refresh friends"
+      }
+    },
+    "sensor": {
+      "self_code": {
+        "name": "My payment code",
+        "state": {
+          "not_generated": "Not generated",
+          "valid": "Valid",
+          "expired": "Expired"
+        }
+      },
+      "friend_code": {
+        "name": "Friend payment code",
+        "state": {
+          "not_generated": "Not generated",
+          "valid": "Valid",
+          "expired": "Expired"
+        }
+      }
+    },
+    "select": {
+      "friend_select": {
+        "name": "Payment code friend"
+      }
+    }
+  },
+  "services": {
+    "generate_code": {
+      "name": "Generate payment code",
+      "description": "Obtain a code for yourself or your selected linked friend. Returns code and expires_at.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Integration",
+          "description": "The Cibus integration to use."
+        },
+        "recipient": {
+          "name": "Recipient",
+          "description": "self or friend, as selected in integration options."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "domain": "cibus_pluxee",
+  "name": "Cibus Pluxee",
+  "codeowners": ["@roeidalm"],
+  "config_flow": true,
+  "dependencies": ["file_upload"],
+  "documentation": "https://github.com/roeidalm/ha-cibus",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/roeidalm/ha-cibus/issues",
+  "requirements": [],
+  "version": "0.1.2"
+}

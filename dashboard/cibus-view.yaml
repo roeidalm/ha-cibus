@@ -1,0 +1,13 @@
+title: סיבוס
+path: cibus
+subview: true
+back_path: /lovelace/0
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    cards:
+      - type: custom:cibus-compact-card
+        grid_options:
+          columns: full
+          rows: auto

@@ -1,0 +1,110 @@
+{
+  "title": "Cibus Pluxee",
+  "config": {
+    "step": {
+      "user": {
+        "title": "סיבוס פלאקסי",
+        "description": "מתחברים בעזרת כלי 1Password המקומי, ואז מייבאים את קובץ הסשן.",
+        "menu_options": {
+          "import_file": "ייבוא קובץ התחברות",
+          "import_session": "הדבקת סשן התחברות"
+        }
+      },
+      "import_file": {
+        "title": "ייבוא התחברות לסיבוס",
+        "description": "בחרו בקובץ JSON שנוצר בכלי ההתחברות. הסיסמה נשארת ב־1Password.",
+        "data": {
+          "session_file": "קובץ התחברות"
+        }
+      },
+      "import_session": {
+        "title": "הדבקת התחברות לסיבוס",
+        "description": "הדביקו את תוכן קובץ JSON שנוצר בכלי ההתחברות.",
+        "data": {
+          "session_json": "תוכן קובץ ההתחברות"
+        }
+      }
+    },
+    "error": {
+      "invalid_session": "קובץ ההתחברות אינו תקין. השתמשו בקובץ מכלי ההתחברות.",
+      "invalid_auth": "הסשן נדחה. התחברו שוב בעזרת כלי ההתחברות.",
+      "cannot_connect": "לא ניתן להתחבר לסיבוס. נסו מאוחר יותר.",
+      "request_failed": "סיבוס דחתה את הבקשה."
+    },
+    "abort": {
+      "already_configured": "חשבון הסיבוס הזה כבר מוגדר.",
+      "reauth_successful": "ההתחברות לסיבוס עודכנה.",
+      "wrong_account": "יש להתחבר לאותו חשבון המשויך לאינטגרציה."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "קוד לחבר מקושר",
+        "description": "בחרו חבר שמורשה לקוד תשלום בנייד בסיבוס. ניתן לשנות גם בבורר החברים בלוח הבקרה.",
+        "data": {
+          "friend_id": "חבר"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "לא ניתן לטעון את החברים מסיבוס.",
+      "friend_not_authorized": "החבר אינו מורשה לקוד תשלום בנייד."
+    },
+    "abort": {
+      "invalid_auth": "הסשן פג. יש לחדש תחילה את ההתחברות לאינטגרציה."
+    }
+  },
+  "entity": {
+    "button": {
+      "self_generate": {
+        "name": "הפקת קוד אישי"
+      },
+      "friend_generate": {
+        "name": "הפקת קוד לחבר"
+      },
+      "friends_refresh": {
+        "name": "רענון רשימת חברים"
+      }
+    },
+    "sensor": {
+      "self_code": {
+        "name": "קוד תשלום אישי",
+        "state": {
+          "not_generated": "טרם הופק",
+          "valid": "בתוקף",
+          "expired": "פג תוקף"
+        }
+      },
+      "friend_code": {
+        "name": "קוד תשלום לחבר",
+        "state": {
+          "not_generated": "טרם הופק",
+          "valid": "בתוקף",
+          "expired": "פג תוקף"
+        }
+      }
+    },
+    "select": {
+      "friend_select": {
+        "name": "חבר לקוד תשלום"
+      }
+    }
+  },
+  "services": {
+    "generate_code": {
+      "name": "הפקת קוד תשלום",
+      "description": "קבלת קוד אישי או קוד לחבר שנבחר בהגדרות. מחזירה קוד ומועד פקיעה.",
+      "fields": {
+        "config_entry_id": {
+          "name": "אינטגרציה",
+          "description": "חשבון הסיבוס שבו משתמשים."
+        },
+        "recipient": {
+          "name": "עבור מי",
+          "description": "self לקוד אישי, או friend לחבר שנבחר בהגדרות."
+        }
+      }
+    }
+  }
+}
